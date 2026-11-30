@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자기소개</title>
+  <meta name="description" content="자기소개 페이지">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">안녕하세요, 저는</p>
+      <h1 id="name">…</h1>
+      <p class="tagline" id="tagline"></p>
+      <nav class="links" id="links"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="status" id="status">불러오는 중…</p>
+
+    <section>
+      <h2>소개</h2>
+      <p id="about"></p>
+    </section>
+
+    <section>
+      <h2>성장 과정 · 가치관</h2>
+      <p id="values"></p>
+    </section>
+
+    <section>
+      <h2>기술 스택</h2>
+      <ul class="tags" id="skills"></ul>
+    </section>
+
+    <section>
+      <h2>경력 · 경험</h2>
+      <ol class="timeline" id="experiences"></ol>
+    </section>
+
+    <section>
+      <h2>프로젝트</h2>
+      <div class="cards" id="projects"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>© <span id="year"></span> <span id="footer-name"></span></p>
+  </footer>
+</body>
+</html>

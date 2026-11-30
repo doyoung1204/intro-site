@@ -1,7 +1,16 @@
-# 도메인으로 들어오면 자동으로 HTTPS 인증서를 발급받고 web(nginx)으로 전달
+# 도메인으로 들어오면 자동으로 HTTPS 인증서를 발급받고, 주소에 따라 나눠서 전달
 {$DOMAIN} {
 	encode gzip
-	reverse_proxy web:80
+
+	# /api/* 요청 → 백엔드 (Spring Boot)
+	handle /api/* {
+		reverse_proxy backend:8080
+	}
+
+	# 나머지 → 프론트엔드 (Nginx)
+	handle {
+		reverse_proxy frontend:80
+	}
 }
 
 # www.도메인 으로 들어오면 www 없는 주소로 이동

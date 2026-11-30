@@ -2,3 +2,4 @@ setup-server.sh
 .vscode/
 .env
 ~/
+target/

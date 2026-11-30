@@ -1,0 +1,35 @@
+{
+  "name": "홍길동",
+  "tagline": "사용자 경험을 고민하는 백엔드 개발자",
+  "about": "여기에 자신을 소개하는 글을 적어주세요. 어떤 일을 해왔고, 무엇을 좋아하며, 앞으로 어떤 사람이 되고 싶은지 3~5문장 정도로 쓰면 좋습니다.",
+  "values": "어떤 경험이 지금의 나를 만들었는지, 일할 때 가장 중요하게 생각하는 것은 무엇인지 적어주세요.",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/doyoung1204" },
+    { "label": "이메일", "url": "mailto:you@example.com" }
+  ],
+  "skills": ["Java", "Spring Boot", "HTML/CSS/JS", "Docker", "Caddy", "Nginx", "Google Cloud", "Linux"],
+  "experiences": [
+    {
+      "period": "2025.03 – 현재",
+      "title": "회사 / 동아리 이름",
+      "description": "맡은 역할과 성과를 한두 줄로 적어주세요."
+    },
+    {
+      "period": "2023.03 – 2025.02",
+      "title": "학교 / 교육 과정",
+      "description": "전공, 주요 활동 등."
+    }
+  ],
+  "projects": [
+    {
+      "title": "이 자기소개 사이트",
+      "description": "프론트(Nginx)와 백엔드(Spring Boot)를 각각 Docker 이미지로 만들고, Caddy로 HTTPS를 적용해 Google Cloud에 배포했습니다.",
+      "url": "https://github.com/doyoung1204/intro-site"
+    },
+    {
+      "title": "프로젝트 A",
+      "description": "무엇을 만들었고, 어떤 문제를 해결했는지.",
+      "url": ""
+    }
+  ]
+}

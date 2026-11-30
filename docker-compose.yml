@@ -1,9 +1,16 @@
 services:
-  web:
-    build: .
-    container_name: intro-site
+  frontend:
+    build: ./frontend
+    container_name: intro-frontend
     restart: unless-stopped
-    # 외부에 직접 열지 않고 caddy를 통해서만 접근
+
+  backend:
+    build: ./backend
+    container_name: intro-backend
+    restart: unless-stopped
+    environment:
+      # e2-micro(메모리 1GB)에 맞춰 Java 메모리 사용량 제한
+      - JAVA_TOOL_OPTIONS=-Xms64m -Xmx256m -XX:+UseSerialGC -XX:TieredStopAtLevel=1
 
   caddy:
     image: caddy:2-alpine
@@ -20,7 +27,8 @@ services:
       - caddy_data:/data      # 발급받은 인증서 보관
       - caddy_config:/config
     depends_on:
-      - web
+      - frontend
+      - backend
 
 volumes:
   caddy_data:
