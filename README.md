@@ -70,6 +70,8 @@ cd backend
    cd ~/intro && git pull && docker compose pull && docker compose up -d --remove-orphans
    ```
 
+> `Caddyfile`을 수정했다면 마지막에 `docker compose up -d --force-recreate caddy` 도 실행하세요.
+>
 > 서버(e2-micro)에서 직접 `--build` 하면 Gradle 빌드가 20분 넘게 걸리므로, 빌드는 GitHub Actions에서만 합니다.
 > 워크플로: `.github/workflows/docker-images.yml`
 
@@ -148,6 +150,7 @@ docker compose logs -f caddy   # "certificate obtained successfully" 확인 후 
 | 인증서 발급 실패 | DuckDNS의 IP가 VM 외부 IP와 같은지, 443 포트가 열려 있는지 |
 | 화면에 "프로필을 불러오지 못했습니다" | `docker compose logs backend` 로 백엔드 오류 확인 |
 | `docker compose pull` 에서 `denied` / `unauthorized` | GitHub 프로필 → **Packages** → `intro-frontend`, `intro-backend` → Package settings → **Public** 으로 변경 |
+| 배포 후 사이트가 `502` 오류 | Caddyfile이 바뀌었는데 Caddy가 옛 설정을 쓰는 중 → `docker compose up -d --force-recreate caddy` |
 | 수정했는데 사이트가 그대로 | Actions 탭에서 빌드가 ✅ 끝난 뒤에 `docker compose pull` 했는지 |
 | 서버가 느려지거나 `Killed` | 2-1의 스왑 메모리를 추가했는지 (`free -h`) |
 | `permission denied ... docker.sock` | `usermod` 후 SSH 창을 다시 열었는지 (`groups`에 `docker` 확인) |
