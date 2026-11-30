@@ -27,8 +27,10 @@ Google Cloud VM 위에서 Docker로 실행되는 자기소개 페이지입니다
 │       ├── style.css         # 디자인
 │       └── app.js            # API 호출 → 화면 채우기
 ├── backend/                  # 백엔드 이미지 (Java 17 + Spring Boot 3.5)
-│   ├── Dockerfile            # Maven 빌드 → JRE 실행 (2단계 빌드)
-│   ├── pom.xml
+│   ├── Dockerfile            # Gradle 빌드 → JRE 실행 (2단계 빌드)
+│   ├── build.gradle          # 의존성 · 빌드 설정
+│   ├── settings.gradle
+│   ├── gradlew, gradle/      # Gradle Wrapper (설치 없이 ./gradlew 로 빌드)
 │   └── src/main/
 │       ├── java/com/ndoyoung/profile/
 │       │   ├── ProfileApplication.java
@@ -47,6 +49,13 @@ Google Cloud VM 위에서 Docker로 실행되는 자기소개 페이지입니다
 |---|---|---|
 | GET | `/api/profile` | 이름, 소개, 기술, 경력, 프로젝트 등 전체 프로필 |
 | GET | `/api/health` | 서버 상태 확인 (`ok`) |
+
+## 백엔드만 PC에서 실행해 보기 (JDK 17 필요)
+```bash
+cd backend
+./gradlew bootRun        # Windows PowerShell: .\gradlew.bat bootRun
+```
+→ http://localhost:8080/api/profile
 
 ---
 
