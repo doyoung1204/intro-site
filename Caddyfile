@@ -1,0 +1,10 @@
+# 도메인으로 들어오면 자동으로 HTTPS 인증서를 발급받고 web(nginx)으로 전달
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy web:80
+}
+
+# www.도메인 으로 들어오면 www 없는 주소로 이동
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

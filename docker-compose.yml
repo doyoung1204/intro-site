@@ -2,6 +2,26 @@ services:
   web:
     build: .
     container_name: intro-site
+    restart: unless-stopped
+    # 외부에 직접 열지 않고 caddy를 통해서만 접근
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: intro-caddy
+    restart: unless-stopped
     ports:
       - "80:80"
-    restart: unless-stopped
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - DOMAIN=${DOMAIN:?.env 파일에 DOMAIN을 설정하세요}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data      # 발급받은 인증서 보관
+      - caddy_config:/config
+    depends_on:
+      - web
+
+volumes:
+  caddy_data:
+  caddy_config:

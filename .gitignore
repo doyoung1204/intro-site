@@ -1,2 +1,4 @@
 setup-server.sh
 .vscode/
+.env
+~/

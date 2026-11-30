@@ -72,3 +72,18 @@ docker compose ps        # 상태 확인
 docker compose logs -f   # 로그 보기
 docker compose down      # 중지
 ```
+
+## 도메인 + HTTPS 적용 (Caddy)
+1. GCP **VPC 네트워크 → IP 주소**에서 외부 IP를 고정 주소로 승격
+2. 도메인 DNS에 레코드 추가
+   - `A` 레코드: `@` → 서버 고정 IP
+   - `A` 레코드: `www` → 서버 고정 IP (또는 `CNAME` `www` → 도메인)
+3. GCP 방화벽에서 **"HTTPS 트래픽 허용"** 체크 (443 포트)
+4. 서버에서:
+   ```bash
+   cd ~/intro && git pull
+   cp .env.example .env && nano .env   # DOMAIN=내도메인 으로 수정
+   docker compose up -d --build
+   docker compose logs -f caddy        # "certificate obtained successfully" 확인 후 Ctrl+C
+   ```
+5. `https://내도메인` 접속
