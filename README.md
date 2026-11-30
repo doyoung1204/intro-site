@@ -2,6 +2,8 @@
 
 🔗 **https://ndoyoung1204.duckdns.org**
 
+📒 만든 과정 · 설계 이유 · 문제 해결 기록: [docs/DEVLOG.md](docs/DEVLOG.md)
+
 Google Cloud VM 위에서 Docker로 실행되는 자기소개 페이지입니다.
 프론트엔드와 백엔드를 **각각 별도의 Docker 이미지**로 만들고, Caddy가 HTTPS와 요청 분배를 맡습니다.
 
