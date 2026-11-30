@@ -1,10 +1,16 @@
+# 서버에서는 GitHub Actions가 빌드해 둔 이미지(ghcr.io)를 받아서 실행합니다.
+#   docker compose pull && docker compose up -d
+# PC에서 직접 빌드하고 싶을 때만:
+#   docker compose up -d --build
 services:
   frontend:
+    image: ghcr.io/doyoung1204/intro-frontend:latest
     build: ./frontend
     container_name: intro-frontend
     restart: unless-stopped
 
   backend:
+    image: ghcr.io/doyoung1204/intro-backend:latest
     build: ./backend
     container_name: intro-backend
     restart: unless-stopped

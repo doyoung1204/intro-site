@@ -64,11 +64,14 @@ cd backend
    - 자기소개 **내용** → `backend/src/main/resources/profile.json`
    - 화면 **모양** → `frontend/public/` (html, css, js)
 2. 커밋 후 GitHub에 push
-3. 서버(GCP SSH 창)에서:
+3. **GitHub Actions**가 이미지를 자동 빌드 → `ghcr.io`에 업로드 (저장소의 **Actions** 탭에서 ✅ 확인, 3~5분)
+4. 서버(GCP SSH 창)에서 완성된 이미지만 받아서 교체:
    ```bash
-   cd ~/intro && git pull && docker compose up -d --build
+   cd ~/intro && git pull && docker compose pull && docker compose up -d --remove-orphans
    ```
-   한쪽만 바뀌었다면 `docker compose up -d --build backend` 처럼 그 서비스만 다시 빌드할 수 있습니다.
+
+> 서버(e2-micro)에서 직접 `--build` 하면 Gradle 빌드가 20분 넘게 걸리므로, 빌드는 GitHub Actions에서만 합니다.
+> 워크플로: `.github/workflows/docker-images.yml`
 
 ## 유용한 명령어 (서버)
 ```bash
@@ -77,8 +80,9 @@ docker compose logs -f caddy     # Caddy / 인증서 로그
 docker compose logs -f backend   # Spring Boot 로그
 docker compose logs -f frontend  # Nginx 로그
 free -h                          # 메모리 사용량
-docker compose restart        # 재시작
-docker compose down           # 중지
+docker compose restart           # 재시작
+docker compose down              # 중지
+docker image prune -f            # 쓰지 않는 옛 이미지 정리 (디스크 확보)
 ```
 
 ---
@@ -106,7 +110,7 @@ docker run --rm hello-world   # "Hello from Docker!" 나오면 OK
 ```
 
 ### 2-1. 스왑 메모리 추가 (e2-micro 필수)
-e2-micro는 메모리가 1GB라 Spring Boot를 빌드하다 멈출 수 있습니다. 디스크 2GB를 보조 메모리로 씁니다 (한 번만):
+e2-micro는 메모리가 1GB라 Spring Boot 실행 시 여유가 거의 없습니다. 디스크 2GB를 보조 메모리로 씁니다 (한 번만):
 ```bash
 sudo fallocate -l 2G /swapfile
 sudo chmod 600 /swapfile
@@ -128,7 +132,8 @@ free -h   # Swap: 2.0Gi 확인
 git clone https://github.com/doyoung1204/intro-site.git ~/intro
 cd ~/intro
 echo "DOMAIN=ndoyoung1204.duckdns.org" > .env
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 docker compose logs -f caddy   # "certificate obtained successfully" 확인 후 Ctrl+C
 ```
 → `https://도메인` 접속
@@ -142,5 +147,7 @@ docker compose logs -f caddy   # "certificate obtained successfully" 확인 후 
 | 서버 안 `curl localhost`는 되는데 외부 접속 안 됨 | GCP VM의 HTTP/HTTPS 트래픽 허용, VPC 방화벽 규칙 (TCP 80, 443) |
 | 인증서 발급 실패 | DuckDNS의 IP가 VM 외부 IP와 같은지, 443 포트가 열려 있는지 |
 | 화면에 "프로필을 불러오지 못했습니다" | `docker compose logs backend` 로 백엔드 오류 확인 |
-| 빌드 중 서버가 멈추거나 `Killed` | 2-1의 스왑 메모리를 추가했는지 (`free -h`) |
+| `docker compose pull` 에서 `denied` / `unauthorized` | GitHub 프로필 → **Packages** → `intro-frontend`, `intro-backend` → Package settings → **Public** 으로 변경 |
+| 수정했는데 사이트가 그대로 | Actions 탭에서 빌드가 ✅ 끝난 뒤에 `docker compose pull` 했는지 |
+| 서버가 느려지거나 `Killed` | 2-1의 스왑 메모리를 추가했는지 (`free -h`) |
 | `permission denied ... docker.sock` | `usermod` 후 SSH 창을 다시 열었는지 (`groups`에 `docker` 확인) |

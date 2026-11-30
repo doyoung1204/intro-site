@@ -1,0 +1,44 @@
+# main 브랜치에 push되면 frontend / backend 이미지를 빌드해서
+# GitHub Container Registry(ghcr.io)에 올립니다.
+# 서버는 빌드하지 않고 완성된 이미지만 받아서 실행합니다.
+name: Build Docker images
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # Actions 탭에서 수동 실행도 가능
+
+permissions:
+  contents: read
+  packages: write # ghcr.io 에 이미지 올리기
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [frontend, backend]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./${{ matrix.service }}
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/intro-${{ matrix.service }}:latest
+            ghcr.io/${{ github.repository_owner }}/intro-${{ matrix.service }}:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          # 빌드 캐시: 바뀐 부분만 다시 빌드해서 빨라짐
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
